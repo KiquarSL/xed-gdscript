@@ -17,7 +17,6 @@ local.properties
 *.apk
 *.dex
 *.class
-*.jar
 captures/
 .externalNativeBuild/
 .cxx/
