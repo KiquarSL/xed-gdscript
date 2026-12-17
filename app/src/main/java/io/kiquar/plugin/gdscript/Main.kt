@@ -1,7 +1,5 @@
 package io.kiquar.plugin.gdscript
 
-import android.app.Activity
-import android.os.Bundle
 import androidx.annotation.Keep
 import com.rk.extension.ExtensionAPI
 import com.rk.extension.ExtensionContext
@@ -16,10 +14,11 @@ class Main(context: ExtensionContext) : ExtensionAPI(context) {
     private var fileResolver: AssetsFileResolver? = null
     private var gdscriptLanguage: GDScriptLanguage? = null
 
-    override fun onExtensionLoaded() {
+    override fun onLoad() {
         val fileProviderRegistry = FileProviderRegistry.getInstance()
-        fileResolver = AssetsFileResolver(context.assets)
-        fileProviderRegistry.addFileProvider(fileResolver)
+        fileResolver = AssetsFileResolver(context.assets).also {
+            fileProviderRegistry.addFileProvider(it)
+        }
 
         GrammarRegistry.getInstance().loadGrammars("lang/language.json")
 
@@ -29,20 +28,19 @@ class Main(context: ExtensionContext) : ExtensionAPI(context) {
         }
     }
 
-    override fun onInstalled() {}
-    override fun onUpdated() { dispose() }
-    override fun onUninstalled() { dispose() }
-
-    private fun dispose() {
-        fileResolver?.let { FileProviderRegistry.getInstance().removeFileProvider(it) }
+    override fun onDispose() {
+        fileResolver?.let {
+            FileProviderRegistry.getInstance().removeFileProvider(it)
+        }
         fileResolver = null
+
+        gdscriptLanguage?.let {
+            FileTypeManager.unregister(it)
+        }
+        gdscriptLanguage = null
     }
 
-    override fun onActivityCreated(activity: Activity, savedInstanceState: Bundle?) {}
-    override fun onActivityDestroyed(activity: Activity) {}
-    override fun onActivityPaused(activity: Activity) {}
-    override fun onActivityResumed(activity: Activity) {}
-    override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
-    override fun onActivityStarted(activity: Activity) {}
-    override fun onActivityStopped(activity: Activity) {}
+    override fun onUninstalled() {
+        // No external runtime or installed toolchain needs to be removed.
+    }
 }
