@@ -1,0 +1,10 @@
+{
+  "languages": [
+    {
+      "grammar": "lang/gd.tmLanguage.json",
+      "name": "GDScript",
+      "scopeName": "source.gd",
+      "languageConfiguration": "lang/gd-config.json"
+    }
+  ]
+}
