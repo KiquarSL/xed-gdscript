@@ -1,7 +1,8 @@
 {
-  "$schema": "schema/schema.json",
+  "$schema": "https://raw.githubusercontent.com/Xed-Editor/Xed-Schemas/main/extension.json",
   "id": "io.kiquar.plugin.gdscript",
   "name": "GDScript Support",
+  "type": "extension",
   "mainClass": "io.kiquar.plugin.gdscript.Main",
   "version": "0.1.0",
   "description": "Xed-Editor extension for GDScript syntax highlighting and editor language support.",
@@ -16,7 +17,7 @@
     "gd",
     "highlighting"
   ],
-  "minAppVersion": 95,
+  "minAppVersion": 115,
   "maxAppVersion": null,
   "repository": "https://github.com/KiquarSL/xed-gdscript"
 }

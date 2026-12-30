@@ -39,8 +39,4 @@ class Main(context: ExtensionContext) : ExtensionAPI(context) {
         }
         gdscriptLanguage = null
     }
-
-    override fun onUninstalled() {
-        // No external runtime or installed toolchain needs to be removed.
-    }
 }

@@ -119,7 +119,7 @@
       "name": "storage.type.annotation.gdscript"
     },
     "keywords": {
-      "match": "\\b(await|break|class|class_name|const|continue|elif|else|enum|extends|for|func|if|in|is|match|namespace|pass|preload|return|self|signal|static|super|var|while|as|assert|await|breakpoint|callable|cast|class_name|connect|disconnect|erase|export|load|not|or|and|true|false|null|PI|TAU|INF|NAN)\\b",
+      "match": "\\b(await|break|breakpoint|class|class_name|const|continue|elif|else|enum|extends|for|func|if|in|is|match|when|pass|return|self|signal|static|super|var|while|as|not|or|and)\\b",
       "name": "keyword.control.gdscript"
     },
     "types": {
@@ -180,7 +180,7 @@
       "name": "variable.other.nodepath.gdscript"
     },
     "operators": {
-      "match": "\\+|-|\\*|/|%|==|!=|<=|>=|<|>|=|\\+=|-=|\\*=|/=|:=|->|\\.\\.\\.|\\.\\.|\\.|&&|\\|\\||!|\\?|\\b(?:and|or|not|is|in|as)\\b",
+      "match": "\\*\\*=|<<=|>>=|\\.\\.\\.|\\*\\*|<<|>>|:=|->|==|!=|<=|>=|\\+=|-=|\\*=|/=|%=|&=|\\|=|\\^=|&&|\\|\\||\\.\\.|[-+*/%<>=!&|^~.?]",
       "name": "keyword.operator.gdscript"
     },
     "punctuation": {
